@@ -1,0 +1,8 @@
+﻿{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "DatabaseConnectionString": "Server=(localdb)\\mssqllocaldb;Database=Database=MetalMate;Trusted_Connection=True;MultipleActiveResultSets=true",
+  }
+}
