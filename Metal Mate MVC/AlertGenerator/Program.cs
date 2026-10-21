@@ -16,12 +16,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddScoped<IAlertRequestService, AlertRequestService>();
 builder.Services.AddScoped<IAlertGeneratorService, AlertGeneratorService>();
-builder.Services.AddScoped<IApiService, ApiService>();
-
-builder.Services.AddHttpClient<IApiService, ApiService>(client =>
-{
-    client.BaseAddress = new Uri("https://api.gold-api.com/");
-});
 
 builder.ConfigureFunctionsWebApplication();
 

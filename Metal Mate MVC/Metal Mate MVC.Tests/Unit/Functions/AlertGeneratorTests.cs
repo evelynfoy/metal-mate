@@ -10,13 +10,11 @@ namespace Metal_Mate_MVC.Tests
     {
         private readonly Mock<ILogger<AlertGeneratorService>> _loggerMock;
         private readonly Mock<IAlertRequestService> _alertRequestServiceMock;
-        private readonly Mock<IApiService> _apiServiceMock;
 
         public AlertGeneratorTests()
         {
             _loggerMock = new Mock<ILogger<AlertGeneratorService>>();
             _alertRequestServiceMock = new Mock<IAlertRequestService>();
-            _apiServiceMock = new Mock<IApiService>();
 
         }
 
@@ -38,8 +36,7 @@ namespace Metal_Mate_MVC.Tests
 
             var service = new AlertGeneratorService(
                 _alertRequestServiceMock.Object, 
-                _loggerMock.Object,
-                _apiServiceMock.Object);
+                _loggerMock.Object);
 
             // Act
             await service.Run();
@@ -62,8 +59,7 @@ namespace Metal_Mate_MVC.Tests
 
             var service = new AlertGeneratorService(
                 _alertRequestServiceMock.Object,
-                _loggerMock.Object,
-                _apiServiceMock.Object);
+                _loggerMock.Object);
 
             // Act
             var thrownException = await Assert.ThrowsAsync<Exception>(
